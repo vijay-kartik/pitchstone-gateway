@@ -162,7 +162,7 @@ filesystem tools (`tools.profile: "full"`) — and the prompt just tells the
 agent where to look. Files are deleted after the request completes either
 way.
 
-## POST /transactions, GET /transactions[/:id] — storing extracted records
+## POST /transactions, GET /transactions[/:id], DELETE /transactions/:id — storing extracted records
 
 Separate from `/agent` — this doesn't call OpenClaw at all, it just stores
 whatever JSON body you send it in a local Postgres database
@@ -187,6 +187,9 @@ curl http://127.0.0.1:8080/transactions -H "Authorization: Bearer <your gateway 
 
 # fetch one:
 curl http://127.0.0.1:8080/transactions/1 -H "Authorization: Bearer <your gateway key>"
+
+# delete one (returns the deleted row under "deleted", 404 if it didn't exist):
+curl -X DELETE http://127.0.0.1:8080/transactions/1 -H "Authorization: Bearer <your gateway key>"
 ```
 
 **Schema** (`transactions` table): fixed columns — `amount` (numeric),

@@ -121,4 +121,21 @@ export function registerTransactionsRoutes(app: Express): void {
     }
     res.json(rows[0]);
   });
+
+  app.delete("/transactions/:id", async (req, res) => {
+    const id = Number.parseInt(req.params.id, 10);
+    if (!Number.isFinite(id)) {
+      res.status(400).json({ error: "id must be a number" });
+      return;
+    }
+    const { rows } = await pool.query(
+      "DELETE FROM transactions WHERE id = $1 RETURNING *",
+      [id],
+    );
+    if (rows.length === 0) {
+      res.status(404).json({ error: "not found" });
+      return;
+    }
+    res.json({ deleted: rows[0] });
+  });
 }

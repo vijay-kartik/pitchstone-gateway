@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tailscale status *)",
+      "WebFetch(domain:docs.openclaw.ai)",
+      "WebSearch",
+      "Bash(mkdir -p src/middleware)",
+      "Bash(npm init *)",
+      "Bash(npm pkg *)",
+      "Bash(npm install *)",
+      "Bash(npm ls *)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://127.0.0.1:8080/healthz)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://127.0.0.1:8080/openclaw/v1/status)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" -H \"Authorization: Bearer wrongkey\" http://127.0.0.1:8080/openclaw/v1/status)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" -H \"Authorization: Bearer testkey123\" http://127.0.0.1:8080/openclaw/v1/status)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" -H \"Authorization: Bearer testkey123\" http://127.0.0.1:8080/nope)",
+      "Bash(curl -sv -H \"Authorization: Bearer testkey123\" http://127.0.0.1:8080/openclaw/v1/status)",
+      "Bash(openclaw --version)",
+      "Bash(openclaw gateway *)",
+      "Bash(node -e \"console.log\\(JSON.parse\\(require\\('fs'\\).readFileSync\\(process.env.HOME+'/.openclaw/openclaw.json'\\)\\).gateway.auth.token\\)\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://127.0.0.1:18789/v1/status)",
+      "Bash(curl -s -o /dev/null -w '%{http_code}\\\\n' -H 'Authorization: Bearer __CMDSUB_OUTPUT__' http://127.0.0.1:18789/v1/status)",
+      "Bash(curl -s -H 'Authorization: Bearer __CMDSUB_OUTPUT__' http://127.0.0.1:18789/v1/status)",
+      "Bash(curl *)",
+      "Bash(kill %1)",
+      "Bash(node -e \"console.log\\(require\\('crypto'\\).randomBytes\\(32\\).toString\\('hex'\\)\\)\")",
+      "Bash(sed -i '' s/^GATEWAY_API_KEYS=.*/GATEWAY_API_KEYS=__TRACKED_VAR__/ .env)",
+      "Bash(sed -i '' 's|^OPENCLAW_GATEWAY_TOKEN=.*|OPENCLAW_GATEWAY_TOKEN=__TRACKED_VAR__|' .env)",
+      "Bash(kill 8006 8007 8220)",
+      "Bash(brew list *)",
+      "Bash(npm uninstall *)",
+      "Bash(node -e \"console.log\\(process.execPath\\)\")",
+      "Bash(openclaw config *)",
+      "Bash(python3 -)",
+      "Bash(brew install *)",
+      "Bash(openclaw agent *)",
+      "Bash(openclaw message *)",
+      "Bash(node *)"
+    ]
+  }
+}
